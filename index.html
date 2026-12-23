@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="Email Auth Checker — inspect SPF, DMARC, MX, and DKIM from public DNS-over-HTTPS in your browser."
+    />
+    <link rel="icon" href="data:," />
+    <title>Email Auth Checker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="hero">
+        <a class="home-link" href="https://error404loop.com/">← error404loop.com</a>
+        <h1>Email Auth Checker</h1>
+        <p class="tagline">
+          Check a domain’s SPF, DMARC, MX, and DKIM records, including the RFC 7208
+          10-lookup SPF limit, without installing anything.
+        </p>
+        <aside class="privacy" role="note">
+          <span class="lock" aria-hidden="true">DNS</span>
+          <p>
+            <strong>Queries only public DNS records</strong>
+            via Cloudflare DNS-over-HTTPS (<span class="mono">cloudflare-dns.com</span>)
+            directly from the browser. No backend server or tracking.
+          </p>
+        </aside>
+      </header>
+
+      <main>
+        <section aria-labelledby="lookup-h">
+          <div class="sec-head">
+            <span class="prompt" aria-hidden="true">&gt;_</span>
+            <h2 id="lookup-h">Lookup</h2>
+            <span class="rule" aria-hidden="true"></span>
+          </div>
+          <form class="panel" id="check-form" novalidate>
+            <label class="field-label" for="domain-input">Domain, URL, or email</label>
+            <input
+              id="domain-input"
+              name="domain"
+              type="text"
+              inputmode="url"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="contoso.com, user@contoso.com, or https://contoso.com/"
+            />
+            <p class="hint">
+              Pasted values are normalized automatically. Share a result with
+              <span class="mono">?domain=example.com</span>.
+            </p>
+
+            <label class="field-label selector-label" for="selector-input"
+              >DKIM selector <span class="optional">(optional)</span></label
+            >
+            <input
+              id="selector-input"
+              name="selector"
+              type="text"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="Leave blank to check Microsoft 365 selector1 and selector2"
+            />
+            <p class="hint">
+              Custom selectors are queried at
+              <span class="mono">selector._domainkey.domain</span>, including CNAME
+              delegation used by Microsoft 365.
+            </p>
+
+            <div class="chip-row" id="example-chips" aria-label="Example domains"></div>
+
+            <div class="actions">
+              <button type="submit" class="btn btn-primary" id="check-btn">Check DNS</button>
+            </div>
+            <p class="form-error" id="form-error" hidden></p>
+          </form>
+        </section>
+
+        <p class="sr-only" id="live-status" aria-live="polite"></p>
+
+        <section id="results" hidden aria-labelledby="results-h">
+          <div class="sec-head">
+            <span class="prompt" aria-hidden="true">&gt;_</span>
+            <h2 id="results-h">Results</h2>
+            <span class="rule" aria-hidden="true"></span>
+          </div>
+
+          <div class="summary" id="summary-banner">
+            <div>
+              <p class="summary-kicker">Overall</p>
+              <p class="summary-status" id="summary-status">—</p>
+              <p class="summary-detail" id="summary-detail"></p>
+            </div>
+            <button type="button" class="btn btn-primary" id="copy-btn" disabled>
+              Copy Ticket Summary
+            </button>
+          </div>
+
+          <div class="cards">
+            <article class="card" id="card-spf"></article>
+            <article class="card" id="card-dmarc"></article>
+            <article class="card" id="card-mx"></article>
+            <article class="card" id="card-dkim"></article>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <span class="brand">error<b>404</b>loop — Email Auth Checker</span>
+        <span>Public DNS only · no backend</span>
+      </footer>
+    </div>
+
+    <script src="js/core.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
