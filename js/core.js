@@ -714,7 +714,7 @@
     if (hostMatches(host, ["barracudanetworks.com"])) {
       return "Barracuda";
     }
-    if (hostMatches(host, ["mx.cloudflare.net"])) {
+    if (hostMatches(host, ["mx.cloudflare.net", "cf-emailsecurity.net"])) {
       return "Cloudflare Email Routing";
     }
     return "";

@@ -30,7 +30,7 @@ Parses `p=`, `sp=`, `pct=`, `rua=`, `ruf=`, `adkim=`, and `aspf=` from `_dmarc.<
 
 ### MX
 
-Sorted by priority, with provider detection for Microsoft 365 / Exchange Online, Microsoft 365 GCC High, Google Workspace, Proofpoint, Mimecast, Barracuda, and Cloudflare Email Routing.
+Sorted by priority, with provider detection for Microsoft 365 / Exchange Online, Microsoft 365 GCC High, Google Workspace, Proofpoint, Mimecast, Barracuda, and Cloudflare Email Routing (`mx.cloudflare.net` and `cf-emailsecurity.net`).
 
 ### DKIM
 

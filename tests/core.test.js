@@ -225,6 +225,10 @@ describe("MX provider detection", () => {
       core.detectProviderForHost("route1.mx.cloudflare.net"),
       "Cloudflare Email Routing"
     );
+    assert.equal(
+      core.detectProviderForHost("mxa.global.inbound.cf-emailsecurity.net"),
+      "Cloudflare Email Routing"
+    );
   });
 });
 
