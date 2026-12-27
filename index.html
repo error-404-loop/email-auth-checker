@@ -13,21 +13,31 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
-    <div class="wrap">
-      <header class="hero">
+    <header class="site-header">
+      <div class="wrap header-inner">
         <a class="home-link" href="https://error404loop.com/">← error404loop.com</a>
+        <span class="header-brand">
+          <span class="status-dot" aria-hidden="true"></span>
+          error<b>404</b>loop<span class="cursor" aria-hidden="true"></span>
+        </span>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <div class="hero">
         <h1>Email Auth Checker</h1>
         <p class="tagline">
           Check a domain’s SPF, DMARC, MX, and DKIM records, including the RFC 7208
           10-lookup SPF limit, without installing anything.
         </p>
         <aside class="privacy" role="note">
+          <span class="status-dot" aria-hidden="true"></span>
           <span class="lock" aria-hidden="true">DNS</span>
           <p>
             <strong>Queries only public DNS records</strong>
@@ -35,7 +45,7 @@
             directly from the browser. No backend server or tracking.
           </p>
         </aside>
-      </header>
+      </div>
 
       <main>
         <section aria-labelledby="lookup-h">
